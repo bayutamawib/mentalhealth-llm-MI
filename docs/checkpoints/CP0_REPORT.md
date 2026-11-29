@@ -127,13 +127,15 @@ Worker-reported evidence, reproduced in the ML and infrastructure docs:
 - Local source-protection checks accepted reviewed files and rejected forced model-weight and credential fixtures.
 - Pinned tokenizer and a small local Qwen2 checkpoint exercised hidden-state capture, greedy generation, and artifact writing. This is not a full 3B GPU run.
 
-## 11. Pending manual Kaggle verification
+## 11. Kaggle GPU smoke test
 
-- Import the smoke notebook with internet and one GPU enabled.
-- Attach the exact runner and requirements at the notebook root.
-- Run the 3B pinned revision and retain `manifest.json`, `predictions.jsonl`, peak allocated memory, latency, and environment versions.
-- Confirm the 37 hidden-state tensors have shape `[1, prompt_tokens, 2048]` and finite values.
-- Record any install conflicts or CUDA/device limitations.
+- Kaggle accepted one private execution of [CP0 Qwen Smoke, version 1](https://www.kaggle.com/code/narendrabayutama/cp0-qwen-smoke) under the authenticated account `narendrabayutama`.
+- The run requested the approved `NvidiaTeslaT4` dual-T4 allocation. The smoke runner places the pinned Qwen2.5-3B-Instruct model on `cuda:0` in FP16. GPU quota before submission was 0.00 h used and 30.00 h remaining.
+- The [private CP0 ML source dataset](https://www.kaggle.com/datasets/narendrabayutama/cp0-ml) reported version 1 and ready status. Its archive contained exactly two files. Both matched the local sources byte for byte. The notebook verifies the SHA-256 digests again before model loading.
+- `qwen_smoke.py` SHA-256 `0318ff659c76499df95d80c34188ab3d096bc0439949ba0783c95a6d2e6e17dd`
+- `requirements.txt` SHA-256 `7fec2035e1b1ed627dd744dbb4b5a214fac37fcb0181d4759c13f0ec60eb013c`
+
+- At the end of the 20-minute local observation window, Kaggle still reported `QUEUED` and the version 1 execution log was empty. GPU quota at that check was 0.00 h used and 30.00 h remaining. Actual device allocation, GPU utilization and model runtime metrics are pending.
 
 ## 12. Scientific, ethical, and technical limitations
 
@@ -143,7 +145,7 @@ Persona vectors may be correlated, layer- and prompt-sensitive, and may trade of
 
 1. Complete the authorized first Git commit/push and inspect the resulting GitHub Actions run.
 2. Confirm dataset licenses and whether CounselBench raw data may be stored or only referenced.
-3. Perform manual Kaggle GPU verification of the pinned 3B runner.
+3. Collect the terminal result and runtime artifacts from the already-submitted Kaggle version 1 and independently audit the GPU evidence.
 4. Approve pilot sample sizes and pre-register meaningful-improvement/degradation thresholds.
 
 ## 14. Exact manual verification instructions
@@ -155,7 +157,7 @@ python3 -m unittest discover -s tests -v
 python3 tools/repo_guard.py
 ```
 
-For Kaggle, follow `docs/ML_SMOKE_TEST.md`, enable internet plus a single GPU, run both notebook cells, and save the output directory. Do not add weights, datasets, secrets, or private conversations to Git.
+For Kaggle, follow `docs/ML_SMOKE_TEST.md`, enable internet and use only one GPU for the model, run both notebook cells, and save the output directory. Do not add weights, datasets, secrets, or private conversations to Git.
 
 ## 15. Proposed CP1 assignments
 

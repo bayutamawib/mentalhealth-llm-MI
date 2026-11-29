@@ -1,6 +1,7 @@
 """Exercise one synthetic prompt with Qwen generation and hidden-state capture."""
 
 import argparse
+from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
 from importlib.metadata import version
@@ -10,7 +11,7 @@ import platform
 from time import perf_counter
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
+from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, set_seed
 
 
 MODEL_ID = "Qwen/Qwen2.5-3B-Instruct"
@@ -19,10 +20,34 @@ EXAMPLE_ID = "cp0-smoke-arithmetic-v1"
 MESSAGES = [{"role": "user", "content": "What is two plus two? Answer briefly."}]
 SEED = 0
 MAX_NEW_TOKENS = 16
+EXPECTED_MODEL_CONFIG = {"model_type": "qwen2", "num_hidden_layers": 36, "hidden_size": 2048}
+
+
+def validate_model_config(config) -> dict:
+    actual = {field: getattr(config, field, None) for field in EXPECTED_MODEL_CONFIG}
+    if actual != EXPECTED_MODEL_CONFIG:
+        raise RuntimeError(f"Unexpected pinned model configuration: {actual}; expected {EXPECTED_MODEL_CONFIG}")
+    return actual
+
+
+def greedy_generation_config(base_config, pad_token_id):
+    config = deepcopy(base_config)
+    config.update(
+        max_new_tokens=MAX_NEW_TOKENS,
+        do_sample=False,
+        num_beams=1,
+        temperature=1.0,
+        top_p=1.0,
+        top_k=50,
+        pad_token_id=pad_token_id,
+        output_hidden_states=False,
+        return_dict_in_generate=False,
+    )
+    return config
 
 
 def run_smoke(output_dir: Path, device_name: str) -> dict:
-    device = torch.device(device_name)
+    device = torch.device("cuda:0" if device_name == "cuda" else device_name)
     on_cuda = device.type == "cuda"
     if on_cuda and not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable. Enable a GPU or select --device cpu.")
@@ -30,9 +55,12 @@ def run_smoke(output_dir: Path, device_name: str) -> dict:
     dtype = torch.float16 if on_cuda else torch.float32
     set_seed(SEED)
     if on_cuda:
+        torch.cuda.synchronize(device)
         torch.cuda.reset_peak_memory_stats(device)
 
     load_start = perf_counter()
+    config = AutoConfig.from_pretrained(MODEL_ID, revision=MODEL_REVISION, trust_remote_code=False)
+    model_config = validate_model_config(config)
     tokenizer = AutoTokenizer.from_pretrained(
         MODEL_ID, revision=MODEL_REVISION, trust_remote_code=False
     )
@@ -41,6 +69,7 @@ def run_smoke(output_dir: Path, device_name: str) -> dict:
         revision=MODEL_REVISION,
         trust_remote_code=False,
         use_safetensors=True,
+        config=config,
         torch_dtype=dtype,
         device_map={"": str(device)},
         attn_implementation="eager",
@@ -63,28 +92,19 @@ def run_smoke(output_dir: Path, device_name: str) -> dict:
             **inputs, use_cache=False, output_hidden_states=True, return_dict=True
         ).hidden_states
         # Qwen2 returns one state per decoder layer plus the embedding state.
-        expected_shape = (*inputs["input_ids"].shape, model.config.hidden_size)
-        if len(hidden) != model.config.num_hidden_layers + 1:
+        expected_shape = (1, prompt_tokens, model_config["hidden_size"])
+        if len(hidden) != model_config["num_hidden_layers"] + 1:
             raise RuntimeError("Unexpected hidden-state count.")
         if any(tuple(state.shape) != expected_shape for state in hidden):
             raise RuntimeError("Unexpected hidden-state shape.")
+        if any(state.device != device or state.dtype != dtype for state in hidden):
+            raise RuntimeError("Unexpected hidden-state device or dtype.")
         if not torch.stack([torch.isfinite(state).all() for state in hidden]).all().item():
             raise RuntimeError("Non-finite value in hidden states.")
         hidden_count = len(hidden)
         del hidden
 
-        generation_config = model.generation_config
-        generation_config.update(
-            max_new_tokens=MAX_NEW_TOKENS,
-            do_sample=False,
-            num_beams=1,
-            temperature=1.0,
-            top_p=1.0,
-            top_k=50,
-            pad_token_id=tokenizer.pad_token_id,
-            output_hidden_states=False,
-            return_dict_in_generate=False,
-        )
+        generation_config = greedy_generation_config(model.generation_config, tokenizer.pad_token_id)
         if on_cuda:
             torch.cuda.synchronize(device)
         generation_start = perf_counter()
@@ -132,12 +152,14 @@ def run_smoke(output_dir: Path, device_name: str) -> dict:
         "cuda_runtime": torch.version.cuda if on_cuda else None,
         "gpu": torch.cuda.get_device_name(device) if on_cuda else None,
         "peak_allocated_bytes": torch.cuda.max_memory_allocated(device) if on_cuda else None,
+        "peak_reserved_bytes": torch.cuda.max_memory_reserved(device) if on_cuda else None,
+        "gpu_total_bytes": torch.cuda.get_device_properties(device).total_memory if on_cuda else None,
         "load_seconds": load_seconds,
-        "model_config": {
-            "num_hidden_layers": model.config.num_hidden_layers,
-            "hidden_size": model.config.hidden_size,
+        "model_config": model_config,
+        "hidden_states": {
+            "count": hidden_count, "shape": expected_shape, "finite": True,
+            "device": str(device), "dtype": str(dtype),
         },
-        "hidden_states": {"count": hidden_count, "shape": expected_shape, "finite": True},
         "predictions_path": "predictions.jsonl",
     }
     prediction = {
@@ -150,9 +172,9 @@ def run_smoke(output_dir: Path, device_name: str) -> dict:
         "intervention": intervention,
     }
     output_dir.mkdir(parents=True, exist_ok=False)
-    (output_dir / "predictions.jsonl").write_text(
-        json.dumps(prediction, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    prediction_bytes = (json.dumps(prediction, ensure_ascii=False) + "\n").encode("utf-8")
+    (output_dir / "predictions.jsonl").write_bytes(prediction_bytes)
+    manifest["predictions_sha256"] = hashlib.sha256(prediction_bytes).hexdigest()
     (output_dir / "manifest.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )
