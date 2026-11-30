@@ -24,6 +24,25 @@ class NotebookRegressionTests(unittest.TestCase):
         for required in ('--target', '--no-deps', 'torch_dtype=torch.float16', 'MODEL_REVISION=', 'predictions.jsonl', 'runtime.log'):
             self.assertIn(required, source)
 
+    def test_embeds_exact_isolated_pin_set(self):
+        expected = {}
+        for line in (Path(__file__).parents[1] / 'ml' / 'requirements-isolated.txt').read_text().splitlines():
+            if line and not line.startswith('#'):
+                name, version = line.split('==')
+                expected[name] = version
+        tree = ast.parse(self.cells[0])
+        pins = next(n for n in ast.walk(tree) if isinstance(n, ast.Assign) and any(getattr(t, 'id', '') == 'PINS' for t in n.targets))
+        actual = ast.literal_eval(pins.value)
+        self.assertEqual(actual, expected)
+        self.assertGreater(len(actual), 5)
+
+    def test_hidden_state_shape_is_config_derived(self):
+        source = self.cells[1]
+        self.assertIn('expected_hidden_count=config.num_hidden_layers+1', source)
+        self.assertIn('expected_width=config.hidden_size', source)
+        self.assertNotIn('len(hidden)!=37', source)
+        self.assertNotIn('shape=[1,prompt_tokens,2048]', source)
+
     def test_manifest_is_not_read_before_setup(self):
         tree = ast.parse(self.cells[0])
         names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
