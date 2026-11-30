@@ -1,7 +1,7 @@
 {
   "schema": "cp0-deployment/v2",
-  "source_commit_sha": "177a9c941aa31f22938748af0e54c73e4a4b5b7d",
-  "manifest_commit_sha": "177a9c941aa31f22938748af0e54c73e4a4b5b7d",
+  "source_commit_sha": "4b755edc7f55d9f26a15d4c00940aaddcd42a3c7",
+  "manifest_commit_sha": "4b755edc7f55d9f26a15d4c00940aaddcd42a3c7",
   "approved_sources": {
     "notebook.ipynb": "ebe23a3ee8eba4998dce33ae42ae7cc0c262eff3f87efb68962c09ca01398055",
     "qwen_smoke.py": "0318ff659c76499df95d80c34188ab3d096bc0439949ba0783c95a6d2e6e17dd",
