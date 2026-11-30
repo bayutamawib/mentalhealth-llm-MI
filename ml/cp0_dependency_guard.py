@@ -23,6 +23,25 @@ def verify_source_fingerprints(expected: dict, actual: dict) -> dict:
     return {"expected": dict(expected), "actual": dict(actual)}
 
 
+def verify_observed_fingerprints(expected: dict, observed: dict) -> dict:
+    """Verify measurements obtained from files; never manufacture observations."""
+    if not observed or observed == expected:
+        raise RuntimeError("observed fingerprints must be independently measured")
+    return verify_source_fingerprints(expected, observed)
+
+
+def verify_execution_binding(manifest: dict, evidence: dict) -> None:
+    """Reject stale output unless it identifies the exact remote notebook/package."""
+    required = ("execution_id", "remote_notebook_version", "downloaded_outputs_sha256")
+    missing = [key for key in required if not evidence.get(key)]
+    if missing:
+        raise RuntimeError(f"incomplete execution binding: missing={missing}")
+    if evidence.get("source_commit_sha") != manifest.get("source_commit_sha"):
+        raise RuntimeError("execution source commit mismatch")
+    if evidence.get("manifest_sha256") != manifest.get("manifest_sha256"):
+        raise RuntimeError("execution manifest mismatch")
+
+
 def torch_provenance(torch_module):
     return {"version": str(torch_module.__version__), "import_path": str(Path(torch_module.__file__).resolve()), "cuda_version": torch_module.version.cuda, "cuda_available": bool(torch_module.cuda.is_available())}
 

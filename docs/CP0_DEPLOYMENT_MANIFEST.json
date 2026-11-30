@@ -1,15 +1,16 @@
 {
-  "schema": "cp0-deployment/v1",
-  "commit_sha": "c679757",
+  "schema": "cp0-deployment/v2",
+  "source_commit_sha": "177a9c941aa31f22938748af0e54c73e4a4b5b7d",
+  "manifest_commit_sha": "177a9c941aa31f22938748af0e54c73e4a4b5b7d",
   "approved_sources": {
-    "notebook.ipynb": "9a2c46b26674a25485ccea52bc993c5a57da49d2c4912657b115bb870160e4d4",
+    "notebook.ipynb": "ebe23a3ee8eba4998dce33ae42ae7cc0c262eff3f87efb68962c09ca01398055",
     "qwen_smoke.py": "0318ff659c76499df95d80c34188ab3d096bc0439949ba0783c95a6d2e6e17dd",
     "requirements-isolated.txt": "6e4956a5b396a15b57e12c5f7f8d95258731e2ed197537069338f6cdc4160e0d",
-    "cp0_dependency_guard.py": "9f206536b018e1e473ed59971881b54cc6a95b031df4b4c24dd5b3870786568f"
+    "cp0_dependency_guard.py": "3ad546a546c826239c87a2f871b98b49129773e6931b7e55b73df12fbfeebbfe"
   },
   "dataset": {
     "id": "narendrabayutama/cp0-ml",
-    "version": 1
+    "version": 2
   },
   "installation_strategy": "native Kaggle Python; pip --target <temporary-dir> --only-binary=:all: --no-cache-dir --no-deps -r requirements-isolated.txt; preserve native torch/CUDA",
   "execution_identity": "cp0-v4-authorized-not-submitted",

@@ -29,6 +29,16 @@ class DependencyGuardTests(unittest.TestCase):
                     guard.validate_target_directory(target, "/native/torch/__init__.py")
                 (target / name).unlink() if (target / name).is_file() else (target / name).rmdir()
 
+    def test_observed_hashes_cannot_be_expected_hashes(self):
+        with self.assertRaisesRegex(RuntimeError, "independently measured"):
+            guard.verify_observed_fingerprints({"runner": "abc"}, {"runner": "abc"})
+
+    def test_execution_binding_rejects_stale_artifacts(self):
+        manifest = {"source_commit_sha": "a" * 40, "manifest_sha256": "m"}
+        evidence = {"execution_id": "run", "remote_notebook_version": "v2", "downloaded_outputs_sha256": {"x": "y"}, "source_commit_sha": "b" * 40, "manifest_sha256": "m"}
+        with self.assertRaisesRegex(RuntimeError, "source commit mismatch"):
+            guard.verify_execution_binding(manifest, evidence)
+
     def test_accepts_clean_target_and_records_native_identity(self):
         fake = SimpleNamespace(__version__="2.11.0+cu130", __file__="/native/torch/__init__.py", version=SimpleNamespace(cuda="13.0"), cuda=SimpleNamespace(is_available=lambda: True))
         with TemporaryDirectory() as temp:
