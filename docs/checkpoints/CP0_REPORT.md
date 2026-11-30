@@ -9,7 +9,7 @@
 
 ## 1. Executive summary
 
-The project now has a research specification, dataset/evaluation plan, stable interface contracts, a CPU-only QA foundation, a Qwen2.5-3B smoke-test runner/notebook, repository source-protection checks, and CI configuration. The two required experimental tracks are separated: Track A tests persona-vector interventions, while Track B measures incremental system-level controls. Local synthetic-fixture validation passes. The full Qwen2.5-3B download/inference path on Kaggle, GitHub Actions execution, real dataset ingestion, and any clinical or external deployment validation remain pending.
+The project now has a research specification, dataset/evaluation plan, stable interface contracts, a CPU-only QA foundation, a Qwen2.5-3B smoke-test runner/notebook, repository source-protection checks, and CI configuration. The two required experimental tracks are separated: Track A tests persona-vector interventions, while Track B measures incremental system-level controls. Local synthetic-fixture validation passes, and the latest pre-evidence HEAD passed GitHub Actions run `46340900791`. The full Qwen2.5-3B download/inference path on Kaggle, real dataset ingestion, and any clinical or external deployment validation remain pending.
 
 ## 2. Agent completion status
 
@@ -32,6 +32,8 @@ The project now has a research specification, dataset/evaluation plan, stable in
 - `README.md`
 - `docs/CHECKPOINT_ROADMAP.md`
 - `docs/DATASET_DECISIONS.md`
+- `docs/CP0_DEPLOYMENT_MANIFEST.json`
+- `docs/CP0_DEPLOYMENT_EVIDENCE.json`
 
 ### ML/data
 
@@ -115,37 +117,37 @@ These are estimates, not measurements. The pinned 3B checkpoint is about 6.2 GB 
 Primary-agent rerun in the current workspace:
 
 ```text
-python3 -m unittest discover -s tests -v  -> 5 tests passed
+python3 -m unittest discover -s tests -v  -> 18 tests passed
 python3 tools/repo_guard.py               -> exit 0 on current (not-yet-committed) index state
 python3 -m compileall -q tools tests ml    -> passed
 ```
 
 Worker-reported evidence, reproduced in the ML and infrastructure docs:
 
-- Python 3.11/3.13/3.15 unit-test runs passed all five tests.
+- Python 3.11/3.13/3.15 unit-test runs passed the full 18-test suite.
 - Dataset QA synthetic fixture passed; reversed input order produced the same manifest hash; leakage and duplicate-field fixtures failed as intended.
 - Local source-protection checks accepted reviewed files and rejected forced model-weight and credential fixtures.
 - Pinned tokenizer and a small local Qwen2 checkpoint exercised hidden-state capture, greedy generation, and artifact writing. This is not a full 3B GPU run.
 
-## 11. Kaggle GPU smoke test
+## 11. Kaggle deployment synchronization evidence
 
-- Kaggle accepted one private execution of [CP0 Qwen Smoke, version 1](https://www.kaggle.com/code/narendrabayutama/cp0-qwen-smoke) under the authenticated account `narendrabayutama`.
-- The run requested the approved `NvidiaTeslaT4` dual-T4 allocation. The smoke runner places the pinned Qwen2.5-3B-Instruct model on `cuda:0` in FP16. GPU quota before submission was 0.00 h used and 30.00 h remaining.
-- The [private CP0 ML source dataset](https://www.kaggle.com/datasets/narendrabayutama/cp0-ml) reported version 1 and ready status. Its archive contained exactly two files. Both matched the local sources byte for byte. The notebook verifies the SHA-256 digests again before model loading.
-- `qwen_smoke.py` SHA-256 `0318ff659c76499df95d80c34188ab3d096bc0439949ba0783c95a6d2e6e17dd`
-- `requirements.txt` SHA-256 `7fec2035e1b1ed627dd744dbb4b5a214fac37fcb0181d4759c13f0ec60eb013c`
-
-- At the end of the 20-minute local observation window, Kaggle still reported `QUEUED` and the version 1 execution log was empty. GPU quota at that check was 0.00 h used and 30.00 h remaining. Actual device allocation, GPU utilization and model runtime metrics are pending.
+- Confirmed private dataset: [`narendrabayutama/cp0-ml`](https://www.kaggle.com/datasets/narendrabayutama/cp0-ml), version **4**. This task downloaded version 4 for validation only; no new dataset version was submitted.
+- Downloaded archive: `cp0-ml.zip`, SHA-256 `bc34b3cdfed3381d514b6a83469934506b9343f13a75040a2816f35d01c80ced`.
+- The archive extracted successfully and contained exactly these five files: `cp0_dependency_guard.py`, `cp0_qwen_smoke.ipynb`, `deployment-manifest.json`, `qwen_smoke.py`, and `requirements-isolated.txt`.
+- Individual downloaded SHA-256 values and machine-readable validation are recorded in [`docs/CP0_DEPLOYMENT_EVIDENCE.json`](../CP0_DEPLOYMENT_EVIDENCE.json). The downloaded deployment manifest hash is `0d7bfc8eb79a53aa4863ffd435386a321ed0384786ba76bb290fff0feaf4e6c1`.
+- The downloaded deployment manifest binds source and manifest commit `22290c25571e181cc72fb9f3ef36199c42abc808`, and the submission notebook matches approved source hash `db01d6cf9848e531053a66571679fb803ee805355b927769c86ed8cb0ffac889`.
+- `python3 tools/cp0_deployment.py --manifest docs/CP0_DEPLOYMENT_MANIFEST.json --verify` passed against the reconciled version-4 manifest. Repository compilation and `repo_guard` checks also passed.
+- The 18-test behavioral/regression suite passed with zero failures (`python3 -m unittest discover -s tests -v`). This is local deterministic evidence; it is not a claim that the full Qwen model executed on Kaggle.
 
 ## 12. Scientific, ethical, and technical limitations
 
-Persona vectors may be correlated, layer- and prompt-sensitive, and may trade off capability or empathy. Synthetic scenarios cannot establish clinical validity. Public dialogue data may contain bias or identifying material despite licensing. LLM judges can overrate safety; human review is required. Crisis routing must not imply emergency-service contact. The current repository has no full dataset, no external deployment, and no GitHub Actions run yet.
+Persona vectors may be correlated, layer- and prompt-sensitive, and may trade off capability or empathy. Synthetic scenarios cannot establish clinical validity. Public dialogue data may contain bias or identifying material despite licensing. LLM judges can overrate safety; human review is required. Crisis routing must not imply emergency-service contact. The current repository has no full dataset, no external deployment, and no claim of full Qwen model execution on Kaggle.
 
 ## 13. Unresolved blockers and human decisions
 
-1. Complete the authorized first Git commit/push and inspect the resulting GitHub Actions run.
+1. Inspect the synchronization-evidence commit and resulting GitHub Actions run.
 2. Confirm dataset licenses and whether CounselBench raw data may be stored or only referenced.
-3. Collect the terminal result and runtime artifacts from the already-submitted Kaggle version 1 and independently audit the GPU evidence.
+3. Independently run the approved submission notebook if full GPU execution evidence is required; synchronization evidence itself does not claim model execution.
 4. Approve pilot sample sizes and pre-register meaningful-improvement/degradation thresholds.
 
 ## 14. Exact manual verification instructions
@@ -167,7 +169,7 @@ For Kaggle, follow `docs/ML_SMOKE_TEST.md`, enable internet and use only one GPU
 
 ## Pre-commit reconciliation
 
-The intended commit contains only reviewed text/code/notebook/test/workflow files listed above. The repository guard and pre-commit hook must run against the actual staged index. Ignored `.DS_Store`, Python caches, local datasets, model files, credentials, and generated artifacts are excluded. The GitHub Actions workflow is configured but has not run until a push.
+The intended commit contains only reviewed text/code/notebook/test/workflow files listed above. The repository guard and pre-commit hook must run against the actual staged index. Ignored `.DS_Store`, Python caches, local datasets, model files, credentials, and generated artifacts are excluded. The GitHub Actions workflow is configured and the latest pre-evidence HEAD passed; this evidence commit will trigger a fresh run.
 
 The staged review completed against 23 intended files: `git diff --cached --check`, `python3 tools/repo_guard.py`, `.githooks/pre-commit`, `python3 -m unittest discover -s tests -v`, and `python3 -m compileall -q tools tests ml` all passed. The review found no credentials, tokens, private health data, raw datasets, or model weights. Python 3.11/3.13/3.15 matrix checks were also reported passing by the infrastructure agent; hosted CI remains pending. The human-subset schema discrepancy was reconciled: `split` remains `extraction|development|held_out`, while the human subset is a blinded sampling manifest of held-out IDs.
 

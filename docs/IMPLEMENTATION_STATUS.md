@@ -9,6 +9,7 @@
 - Shared planning ownership: codex-luna-high.
 - ML/data track: `ML_READY`; full 3B Kaggle verification remains pending.
 - Infrastructure/QA track: `INFRA_QA_READY`; CI and Docker verification remain pending.
+- Deployment synchronization: private Kaggle dataset version 4 downloaded and validated; no new dataset version submitted.
 
 ## Checkpoint sequence
 

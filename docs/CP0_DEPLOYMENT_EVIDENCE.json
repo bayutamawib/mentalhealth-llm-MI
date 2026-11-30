@@ -1,0 +1,52 @@
+{
+  "schema": "cp0-deployment-evidence/v1",
+  "dataset": {
+    "id": "narendrabayutama/cp0-ml",
+    "version": 4,
+    "submitted": false
+  },
+  "downloaded_archive": {
+    "name": "cp0-ml.zip",
+    "sha256": "bc34b3cdfed3381d514b6a83469934506b9343f13a75040a2816f35d01c80ced",
+    "file_count": 5,
+    "unzip_validation": "passed"
+  },
+  "files": [
+    {
+      "name": "cp0_dependency_guard.py",
+      "sha256": "3ad546a546c826239c87a2f871b98b49129773e6931b7e55b73df12fbfeebbfe"
+    },
+    {
+      "name": "cp0_qwen_smoke.ipynb",
+      "sha256": "db01d6cf9848e531053a66571679fb803ee805355b927769c86ed8cb0ffac889"
+    },
+    {
+      "name": "deployment-manifest.json",
+      "sha256": "0d7bfc8eb79a53aa4863ffd435386a321ed0384786ba76bb290fff0feaf4e6c1"
+    },
+    {
+      "name": "qwen_smoke.py",
+      "sha256": "0318ff659c76499df95d80c34188ab3d096bc0439949ba0783c95a6d2e6e17dd"
+    },
+    {
+      "name": "requirements-isolated.txt",
+      "sha256": "6e4956a5b396a15b57e12c5f7f8d95258731e2ed197537069338f6cdc4160e0d"
+    }
+  ],
+  "approved_notebook_source_sha256": "db01d6cf9848e531053a66571679fb803ee805355b927769c86ed8cb0ffac889",
+  "source_commit_sha": "22290c25571e181cc72fb9f3ef36199c42abc808",
+  "manifest_commit_sha": "22290c25571e181cc72fb9f3ef36199c42abc808",
+  "behavioral_tests": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "passed": 18,
+    "failed": 0,
+    "result": "passed"
+  },
+  "validation": [
+    "Kaggle archive downloaded without submitting a new dataset version",
+    "archive contained exactly the five listed files",
+    "archive extracted successfully",
+    "individual SHA-256 values matched the downloaded deployment manifest and approved source fingerprints",
+    "notebook hash matched the approved source hash"
+  ]
+}
