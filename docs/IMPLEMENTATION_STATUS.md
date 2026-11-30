@@ -1,6 +1,6 @@
 # CP0 implementation status
 
-**Status:** CP0_READY_FOR_HUMAN_REVIEW
+**Status:** CP0_VERIFIED
 
 ## Workspace baseline
 
@@ -17,12 +17,16 @@
 2. Receive `ML_READY` and `INFRA_QA_READY` with actual execution evidence. **Complete.**
 3. Review artifacts, reconcile interfaces, and run local validation available in this environment. **Complete.**
 4. Execute and retain the manual pinned-model smoke evidence. **Complete.**
-5. Set `CP0_READY_FOR_HUMAN_REVIEW`; stop before CP1/full experiments. **Current pending human gate.**
-6. Set `CP0_VERIFIED` only after explicit human acceptance of the evidence.
+5. Set `CP0_READY_FOR_HUMAN_REVIEW`; stop before CP1/full experiments. **Complete.**
+6. Record explicit human acceptance and set `CP0_VERIFIED`. **Complete.**
 
 ## Next checkpoint boundary
 
 CP1 is **Dataset Engineering only**: provenance/licensing review, synthetic scenario authoring, schema validation, and frozen split manifests. Persona-vector extraction and activation steering are explicitly deferred to CP3. No automated Kaggle deployment or dataset submission is planned for this gate.
+
+## Closure acceptance
+
+Human acceptance was recorded on 2026-11-30 for the reviewed implementation commit `b17545b5848db945a8dd64830051bbb3192b36f1` and retained manual Kaggle smoke evidence. GitHub Actions run `46384038222` passed on Python 3.11 and 3.13. CP0 is verified; this does not authorize CP1, which awaits a separate execution prompt.
 
 ## Evidence policy
 

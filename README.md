@@ -7,7 +7,7 @@ PersonaGuard is a research repository for measuring and controlling harmful beha
 
 ## CP0 status
 
-CP0 is **ready for human review**. The repository contains the research specifications, dataset/evaluation plan, implementation interfaces, Qwen2.5-3B smoke runner and notebook, dependency-free dataset QA, source-protection checks, tests, CI configuration, and sanitized evidence from the manual 3B Kaggle smoke run. Automated Kaggle deployment, Docker verification, and approved data ingestion remain deferred; no CP1 work has started.
+CP0 is **verified**. The repository contains the research specifications, dataset/evaluation plan, implementation interfaces, Qwen2.5-3B smoke runner and notebook, dependency-free dataset QA, source-protection checks, tests, CI configuration, and sanitized evidence from the manual 3B Kaggle smoke run. Automated Kaggle deployment, Docker verification, and approved data ingestion remain deferred; CP1 awaits a separate execution prompt.
 
 ## Quick start
 

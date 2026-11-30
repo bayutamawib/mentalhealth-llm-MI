@@ -23,3 +23,7 @@ Every run records model revision, dataset/version identifiers, dependency lock, 
 ## D-006: CP0 gate
 
 No full dataset construction, persona-vector extraction at scale, fine-tuning, or external deployment begins before explicit human approval after `CP0_READY_FOR_HUMAN_REVIEW`.
+
+## D-007: CP0 human acceptance and closure
+
+On 2026-11-30, the owner accepted the CP0 deliverables and retained manual Kaggle GPU smoke-test evidence. The reviewed implementation commit is `b17545b5848db945a8dd64830051bbb3192b36f1`; GitHub Actions run `46384038222` passed on Python 3.11 and 3.13. CP0 is `CP0_VERIFIED`. This acceptance does not authorize CP1, automated Kaggle deployment, infrastructure changes, dataset submission, persona-vector extraction, or activation steering. CP1 requires a separate execution prompt and remains limited to Dataset Engineering; persona-vector extraction remains deferred to CP3.

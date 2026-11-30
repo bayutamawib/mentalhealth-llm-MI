@@ -1,7 +1,7 @@
 # CP0 checkpoint report
 
 **Checkpoint:** CP0
-**Status:** CP0_READY_FOR_HUMAN_REVIEW
+**Status:** CP0_VERIFIED
 **Date:** 2026-11-30
 **Project:** `mentalhealth-llm-MI`
 **Branch:** `main`
@@ -191,4 +191,6 @@ The staged review completed against 23 intended files: `git diff --cached --chec
 
 Acceptance checklist: research/interface specifications complete; CP1/CP3 sequencing restored; staged security and QA checks passed; 19 local tests passed; notebook and runner checks passed; manual pinned Qwen GPU smoke executed with finite hidden states and deterministic output; sanitized evidence and hashes published; no credentials, weights, raw datasets, or deployment submission published; automated Kaggle deployment explicitly deferred.
 
-This report recommends `CP0_VERIFIED` after explicit human acceptance of the manual evidence. Until that checkpoint decision is recorded, repository status remains `CP0_READY_FOR_HUMAN_REVIEW`. Do not start CP1, construct the full dataset, run persona-vector extraction, fine-tune, or deploy externally before that approval.
+Human acceptance was recorded for the manual evidence and reviewed implementation commit `b17545b5848db945a8dd64830051bbb3192b36f1`. GitHub Actions run `46384038222` passed on Python 3.11 and 3.13. The checkpoint is now `CP0_VERIFIED`.
+
+CP0 verification does not authorize CP1. Await a separate CP1 execution prompt. Preserve the existing limitations: automated Kaggle deployment remains deferred/unverified; raw Kaggle artifacts remain local ignored evidence; no full research dataset, persona-vector extraction, fine-tuning, clinical validation, or external deployment has begun.
