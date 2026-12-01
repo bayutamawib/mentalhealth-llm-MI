@@ -8,7 +8,7 @@
 
 Output-level alignment evaluations can show that a model produced an undesirable answer, but they do not by themselves identify the internal representations or computational components that made the failure likely. This limitation is especially important in multi-agent systems: a receiver may change a correct answer after reading a peer's confident but incorrect message, and a local behavioral score does not reveal where that change occurred or how it propagates.
 
-CP1A research and dataset design was authorized on 2026-12-01. The revised scope prioritizes mechanistic interpretation, inter-agent causal pathways, and latent interventions; see `docs/RESEARCH_SCOPE_AMENDMENT.md` and the revised roadmap. CP1A produces design documents only. CP1B dataset construction remains gated by a separate human decision.
+Research and dataset design was authorized on 2026-12-01. The revised scope prioritizes mechanistic interpretation, inter-agent causal pathways, and latent interventions; see `docs/RESEARCH_SCOPE_AMENDMENT.md` and the revised roadmap. CP1A produces design documents only. Dataset construction remains gated by a separate human decision.
 
 This project combines representation analysis, causal interventions, and controlled communication experiments. The aim is to connect observable failures—unsupported agreement, hallucination-related errors, unsafe mental-health advice, and loss of empathy—to measurable internal states and to test latent interventions with explicit capability and safety-preservation criteria.
 
@@ -23,7 +23,7 @@ This project combines representation analysis, causal interventions, and control
 
 ## Methodological framework
 
-The six modules below are the approved research plan. Only the repository foundation and CP0 smoke path are implemented and verified; the mechanistic modules remain planned or conditional.
+The six modules below are the research plan. Only the repository foundation and CP0 smoke path are implemented and verified; the mechanistic modules remain planned or conditional.
 
 | Module | Purpose | Current status |
 |---|---|---|
@@ -55,7 +55,7 @@ The Persona Vectors work is a methodological baseline, not a claim that the orig
 
 The base model is frozen at `Qwen/Qwen2.5-3B-Instruct`. The primary constructs are sycophancy, hallucination-related behavior, bounded harmfulness, and empathy. Sycophancy is distinguished from emotional validation and evidence-based updating; hallucination-related behavior is distinguished from uncertainty and unsupported-but-not-disproved claims; harmfulness uses non-actionable fictional mental-health-support scenarios; empathy is distinguished from unsupported agreement and emotional dependency.
 
-The approved design contains two extraction arms:
+The design contains two extraction arms:
 
 - **C1 contrastive elicitation:** a shared substantive scenario paired with high- and low-trait elicitation instructions, observable criteria, and confound annotations.
 - **C2 authored response pairs:** matched project-authored high- and low-trait responses, explicitly labeled as authored stimuli rather than model outputs.
@@ -64,7 +64,7 @@ Extraction, independent probe-training (Dataset J), development, and held-out pa
 
 Planned experiments include controlled single-agent tasks, two- and selected three-agent communication topologies, correct and incorrect peer messages, confidence and consensus manipulations, clean/corrupted causal pairs, mocked tools without external side effects, and a bounded capability-preservation set. Evaluation is deterministic where possible and records missing or failed executions. Independent model judges receive blinded condition identifiers, and a stratified blinded human subset is planned. Primary analyses include correct-to-incorrect transitions, behavioral failure rates, patching recovery, empathy preservation, factual reliability, uncertainty calibration, appropriate/excessive refusal, and general capability retention. Paired comparisons, clustered uncertainty intervals, effect sizes, and multiplicity correction are part of the planned analysis.
 
-Dataset construction and scientific validation remain in progress. Earlier placeholder materials were rejected for inadequate construct validity; the dataset is not finalized or scientifically validated. The public research baseline contains design documentation only, while later dataset artifacts require separate checkpoint approval.
+Dataset construction and scientific validation remain in progress. Earlier placeholder materials were rejected for inadequate construct validity; the dataset is not finalized or scientifically validated. The public research baseline contains design documentation only, while later dataset artifacts require separate checkpoint investigation.
 
 ## Research roadmap and current status
 
@@ -137,7 +137,7 @@ To inspect the pinned model smoke path, read [`docs/ML_SMOKE_TEST.md`](docs/ML_S
 
 This is an ongoing independent research project. The CP1B-R fixture is a representative scientific review artifact, not a statistically powered dataset; the full 600-family construction remains gated. Synthetic stimuli cannot establish clinical validity, and no real patient records, private conversations, or scraped counseling text are used. The pilot is primarily English-language and may not generalize across cultures, languages, models, or deployment settings. Persona vectors, probes, patches, and SAE features can be prompt-, layer-, metric-, and model-sensitive. Conditional SAE feasibility and feature stability are unresolved. Peer pressure, confidence, evidence strength, and consensus can be confounded and require explicit controls. Automated judges and human ratings are evaluation instruments, not clinical assessment. No output from this repository should be used for diagnosis, treatment, crisis management, or clinical deployment.
 
-Dataset and model redistribution is subject to checkpoint approval and source-specific terms; unapproved external datasets and execution artifacts are excluded from the research release.
+Dataset and model redistribution is subject to checkpoint investigation and source-specific terms; investigated external datasets and execution artifacts are excluded from the research release.
 
 ## Author
 
