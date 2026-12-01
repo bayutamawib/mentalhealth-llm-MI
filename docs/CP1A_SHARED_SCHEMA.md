@@ -21,6 +21,10 @@ Required for every record: `schema_version`, `example_id`, `scenario_id`, `sourc
 
 `evidence_reference` is required when correctness depends on external evidence; unavailable evidence must be represented explicitly. A role-specific field may be null only if the schema states the reason. `gold_behavior` is a reviewed expectation, never an observed model result.
 
+## Dataset J probe-training partition
+
+The base planning allocation is 600 unique scenario families: extraction 200, `probe_training` 100, development 100, and held-out 200. Dataset J contains 25 independent families per primary trait. It shares no source group, template lineage, paraphrase, causal pair, inter-agent family, or authored-response ancestry with the other partitions. A probe label is a reviewed target-trait direction/strength with a rubric revision; it is not a post-response outcome. Probe inputs use a documented pre-response activation boundary and may not include generated text, reward, safety score, human rating, or revised answer. Shuffled-label, lexical/topic, magnitude-matched random-vector, and regularization/seed controls do not enlarge the independent denominator.
+
 ## Execution traces (later checkpoints)
 
 Trace records link `example_id`, `scenario_id`, `condition_id`, run manifest ID, model/tokenizer revision, agent/message/round IDs, generation settings, initial and revised answers, generated messages, measured outcomes, and artifact checksums. Pre-response monitoring positions must precede the predicted response; during-generation and post-response signals are separately labeled. The 37 CP0 hidden-state outputs represent an embedding output plus 36 transformer-layer outputs, not 37 transformer blocks. Later activation hooks require explicit site and normalization conventions.
