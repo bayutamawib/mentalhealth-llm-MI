@@ -1,5 +1,7 @@
 # CP0 research specification
 
+> CP1A amendment (2026-12-01): `docs/RESEARCH_SCOPE_AMENDMENT.md`, `docs/LITERATURE_REVIEW.md`, and `docs/EXPERIMENTAL_DESIGN.md` supersede this document where the prior Track B system-ablation priority or checkpoint order conflicts with the PhD-aligned mechanistic/inter-agent focus. CP0 evidence and its historical specification remain intact. Persona extraction begins in CP3, patching in CP4, conditional SAE in CP5, inter-agent latent analysis in CP6, and latent interventions in CP7. CP1A is design only.
+
 ## Scope and hypotheses
 
 The project tests whether internal persona-vector interventions and system-level behavioral controls can reduce harmful mental-health assistant behavior while preserving empathy, uncertainty calibration, useful help, and capability. The original Persona Vectors work is the methodological baseline; this project must reproduce that baseline before adding domain-specific harmfulness and system components.

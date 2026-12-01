@@ -1,6 +1,12 @@
-# CP0 implementation status
+# Implementation status
 
-**Status:** CP0_VERIFIED
+**Current status:** CP1_DESIGN_READY_FOR_HUMAN_REVIEW (CP1A design complete; construction awaits separate human approval)
+
+**Prior checkpoint:** CP0_VERIFIED, accepted on 2026-11-30. CP0 evidence and its acceptance remain unchanged.
+
+## CP1A design gate
+
+The revised research scope, primary-reference review, vacancy alignment, shared schema, candidate-source decisions, trait anchors, experiment/evaluation design, compute plan, and agent proposals are consolidated in `docs/checkpoints/CP1A_REPORT.md`. `CP1_SPEC_READY` was published to the two planning agents before integration. No source ingestion, model execution, remote rental, or CP1B construction has occurred. The design files remain local pending separate authorization for GitHub push.
 
 ## Workspace baseline
 

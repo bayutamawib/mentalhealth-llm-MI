@@ -1,0 +1,13 @@
+# PhD opportunity alignment (CP1A source review)
+
+The [University of Birmingham vacancy](https://www.findaphd.com/phds/project/mechanistic-interpretability-for-multi-agent-ai-safety/?p200631) describes four themes: internal safety circuits, inter-agent information pathways, emergent failure mechanisms, and latent-level interventions. It explicitly mentions circuit identification, linear probes, activation steering, communicative representations, honesty, instruction adherence, tool use, sycophancy, cascading hallucinations, and covert coordination. This portfolio concentrates on sycophancy and objectively checkable error propagation in a mental-health support testbed; it does not claim comprehensive coverage of covert coordination or the full advertised agenda.
+
+| Proposed experiment | Internal circuits | Inter-agent pathways | Emergent failures | Latent interventions | Planned checkpoint and limit |
+|---|---|---|---|---|---|
+| Frozen-model persona vectors and linear probes | Predictive representation evidence | Receiver-state monitoring after messages | Trait shifts and peer-induced error | Persona direction candidates | CP3; probe performance and projection alone are correlational. |
+| Matched clean/corrupted patching | Layer, attention/MLP, selected heads | Patch receiver after controlled peer messages | Localize error adoption | Candidate causal site | CP4; layer localization alone is not full circuit discovery. |
+| Controlled two/three-agent communication | Optional traced sender/receiver activations | Message topology, evidence, confidence, rounds | Correct-to-incorrect transitions and cascades | Dissent control | CP6; text communication is not direct hidden-state transfer. |
+| Steering and sender/receiver intervention | Validate selected sites | Compare intervention side | Measure propagation reduction | Static/dynamic latent steering | CP7–8; require behavioral, empathy, capability, and random controls. |
+| Mocked instruction/tool tasks | Secondary coverage | Peer recommendation effects | Unauthorized simulated actions | Optional later intervention | CP1 design and later optional evaluation; no live tool actions. |
+
+Minimum viable portfolio: one controlled peer-pressure task with independent initial answers; a matched clean/corrupted subset with verifiable labels; a frozen-model representation monitor; hierarchical receiver-side patching; one latent mitigation compared with structured dissent and prompt-only baselines. Empathy and general capability are preservation outcomes throughout. The source listing presents a broad research direction, not a prescribed exact implementation or evidence that this project has already achieved its research claims.

@@ -1,5 +1,7 @@
 # CP0 dataset, schema, and evaluation plan
 
+> CP1A schema proposal (2026-12-01): `docs/CP1A_SHARED_SCHEMA.md` and `docs/DATASET_SPECIFICATION.md` add dataset roles, a separate `probe_training` partition, C1/C2 arms, clean/corrupted pairs, and inter-agent graph fields. This historical CP0 JSON example remains valid for CP0 QA only. CP1B must approve a versioned migration and compatibility adapter before actual data construction. Static records never contain fabricated model responses or outcomes.
+
 ## Dataset roles and splits
 
 Use separate source/example IDs for:

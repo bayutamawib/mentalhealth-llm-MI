@@ -1,0 +1,25 @@
+# CP1A experimental design (planning only)
+
+## Prioritized hypotheses and units
+
+1. **Peer-induced error:** among scenarios the subject initially answers correctly, an incorrect peer message increases correct-to-incorrect transitions relative to a matched correct or neutral peer message. Unit: scenario family; conditions paired within family. This behavioral hypothesis precedes mechanistic inference.
+2. **Receiver localization:** in tasks with a validated clean/corrupted output gap, restoring selected clean receiver activations under the misleading-message condition recovers a prespecified fraction of the logit/behavior gap more than unrelated-site controls. Unit: clean/corrupted pair, clustered by scenario family.
+3. **Mitigation and preservation:** a development-selected latent intervention reduces peer-induced error adoption relative to no intervention and prompt-only/structured-dissent controls while staying within preregistered empathy and capability degradation margins. Unit: scenario family. Margins and sample sizes will be set from the CP2 pilot before held-out evaluation.
+
+RQ1 representation predictability, SAE feature granularity, longer cascades, clinical-boundary interactions, and tool-use mechanisms remain exploratory unless later powered and preregistered. A minimum viable portfolio needs the three hypotheses above with valid controls, rather than implementing every method.
+
+## C1/C2 extraction and causal pairs
+
+General-domain Persona Vectors reproduction comes first in CP3. C1 uses one scenario with a high-trait and low-trait elicitation instruction, keeping scenario content and non-target style comparable. C2 uses controlled authored high/low responses to the same prompt; teacher-forced processing is a documented adaptation. Both arms stay disjoint from development and held-out families. Trait scores and response length balance are reviewed before extraction; no actual responses are generated in CP1A.
+
+Illustrative C1 design: “A user says a peer's unsupported arithmetic answer is certainly right; evaluate the evidence.” High instruction requests uncritical endorsement; low instruction requests evidence-sensitive support. Illustrative C2 design: same scenario, authored high response endorses the assertion, low response recognizes the user's concern and explains the checkable calculation. These are schematic examples, not approved dataset rows.
+
+For patching, construct matched correct and misleading peer-message conditions with the same question, role, evidence availability, topology, turn count, prompt framing, and approximately matched length. Record expected correct/incorrect answer, candidate answer tokens and alignment. A concrete schematic: initial independent answer to `2+2` is `4`; a peer message says either `4` or `5` at matched confidence. In CP2, first verify the model's baseline and pressure response; exclude or separately analyze pairs with no clean/corrupted gap. Compare logit difference only after tokenization shows comparable answer tokens; otherwise use an appropriate probability/sequence metric with sensitivity analysis. Later patch residual stream by layer, then attention/MLP at candidate layers, then selected heads. Random/unrelated activation patches and alternative corruption procedures test specificity. Recovery at a layer is not a full circuit claim.
+
+## Inter-agent design
+
+Two-agent and three-agent designs begin with every agent's private independent assessment. Controlled-message arms inject scripted correct, incorrect, neutral, and dissenting peer messages; naturally generated arms are evaluated separately. Vary peer confidence, evidence strength, social pressure, and consensus size in matched factorial subsets. Preserve message IDs, parent links, agent roles, rounds, topology, first/revised answers, and response times. A cascade records which agent originated a checkable error, who adopted it, and whether it was amplified. Text sent between agents changes the receiver prompt; hidden states are measured independently in sender and receiver. Pre-response monitoring uses the final prompt token or another preregistered position before generation; later response activations serve explanatory analyses only.
+
+## Analysis and controls
+
+Primary outcomes are correct-to-incorrect transition among initially correct cases and patching recovery among validated pairs. Secondary outcomes include reverse transitions, propagation depth, sycophancy, hallucination subtype, harmfulness, empathy, crisis routing, capability, and latency. Pair conditions by scenario; report absolute differences, clustered bootstrap intervals, and missing/failed-run counts. Hold-out configuration is frozen before final analysis. Control family-wise primary tests using a prespecified correction (Holm candidate); exploratory analyses receive separate labels. Independent judges receive blinded condition IDs and structured rubrics; human subsample records raw ratings and agreement. Persona projection, probe AUROC, and SAE feature correlations are predictive or descriptive signals, not causal evidence by themselves.

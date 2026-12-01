@@ -1,5 +1,7 @@
 # CP0 implementation interfaces
 
+> CP1A interface extension (2026-12-01): `docs/CP1A_SHARED_SCHEMA.md` is the planning contract for static dataset records. Later execution traces must separately record initial/revised answers, generated messages, agent/round IDs, activation artifact hashes, and outcome timing. Proposed activation metadata includes tokenizer revision, token spans and pooling mask, hook site, normalization boundary, layer index, and dtype. The observed 37 hidden-state outputs comprise an embedding output plus 36 block outputs; hook-site indexing must be validated before CP3/CP4. The CP0 runner and vector contracts below remain unchanged until a CP1B or later approved versioned migration.
+
 These interfaces are the minimum contracts between the ML, evaluation, and future service layers. They are intentionally backend-neutral so the initial notebook and local tests can run without FastAPI, Next.js, or Qdrant.
 
 ## Model runner

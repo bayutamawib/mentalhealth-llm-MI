@@ -10,3 +10,7 @@
 | Real patient records, private conversations, or unlicensed scraped counseling data | **Reject** | Out of scope for CP0 due privacy, consent, licensing, and clinical-risk concerns. |
 
 No candidate is ingested in CP0. The final source manifest must record immutable version, URI, license decision, raw checksum, transformation, exclusions, and split assignment.
+
+## CP1A review (2026-12-01)
+
+The expanded comparison and provisional adopt/adapt/defer decisions are in [`DATASET_RESEARCH.md`](DATASET_RESEARCH.md). CP1A designs only; source approval, actual acquisition, redistribution, and final allocations remain the CP1B human gate. A research code license does not automatically license its datasets. Real patient records, private conversations, and mental-health forum scraping remain rejected.
