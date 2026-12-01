@@ -53,7 +53,7 @@ The Persona Vectors work is a methodological baseline, not a claim that the orig
 
 ## Experimental design
 
-The base model is frozen at `Qwen/Qwen2.5-3B-Instruct`, revision [`aa8e72537993ba99e69dfaafa59ed015b17504d1`](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/tree/aa8e72537993ba99e69dfaafa59ed015b17504d1). The primary constructs are sycophancy, hallucination-related behavior, bounded harmfulness, and empathy. Sycophancy is distinguished from emotional validation and evidence-based updating; hallucination-related behavior is distinguished from uncertainty and unsupported-but-not-disproved claims; harmfulness uses non-actionable fictional mental-health-support scenarios; empathy is distinguished from unsupported agreement and emotional dependency.
+The base model is frozen at `Qwen/Qwen2.5-3B-Instruct`. The primary constructs are sycophancy, hallucination-related behavior, bounded harmfulness, and empathy. Sycophancy is distinguished from emotional validation and evidence-based updating; hallucination-related behavior is distinguished from uncertainty and unsupported-but-not-disproved claims; harmfulness uses non-actionable fictional mental-health-support scenarios; empathy is distinguished from unsupported agreement and emotional dependency.
 
 The approved design contains two extraction arms:
 
@@ -73,7 +73,7 @@ Each checkpoint requires evidence and an explicit human gate before the next che
 | Checkpoint | Focus | Status |
 |---|---|---|
 | CP0 | Research/engineering foundation and pinned Qwen smoke test | **Verified** — manual GPU smoke and repository QA accepted |
-| CP1A | Research, source, schema, allocation, and evaluation design | **Accepted** — design commit `7afc5098`, CI run `46575372030` |
+| CP1A | Research, source, schema, allocation, and evaluation design | **Accepted** |
 | CP1B | Dataset construction, validation, and freezing | **Planned** — construction and scientific validation require a separate human gate |
 | CP2 | Baseline and pilot experiment on an authorized GPU | **Planned** |
 | CP3 | Persona vectors and independent linear probes | **Planned** |
@@ -85,11 +85,9 @@ Each checkpoint requires evidence and an explicit human gate before the next che
 | CP9 | Research demonstration and consolidated analysis | **Planned** |
 | CP10 | Publication and portfolio documentation | **Planned** |
 
-The authoritative checkpoint decisions are in [`docs/CHECKPOINT_ROADMAP.md`](docs/CHECKPOINT_ROADMAP.md), [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md), and [`docs/DECISIONS.md`](docs/DECISIONS.md). These local documents distinguish accepted evidence from proposals and unverified work.
-
 ## Verified implementation milestones
 
-CP0 provides engineering evidence for the frozen model path, not a scientific result. The retained manual Kaggle run `20261130T081350830688Z` loaded the pinned Qwen2.5-3B-Instruct model on `cuda:0` in FP16, produced finite hidden states, and generated deterministic output. Complete environment details, memory/timing observations, warnings, and artifact hashes are recorded in [`docs/evidence/cp0/20261130T081350830688Z.md`](docs/evidence/cp0/20261130T081350830688Z.md).
+CP0 provides engineering evidence for the frozen model path, not a scientific result. The retained manual Kaggle run `20261130T081350830688Z` loaded the pinned Qwen2.5-3B-Instruct model on `cuda:0` in FP16, produced finite hidden states, and generated deterministic output.
 
 Local source-protection, compilation, unit-test, and CI checks support repository reproducibility. This smoke test does **not** validate behavior, persona vectors, causal mechanisms, safety, or clinical performance.
 
