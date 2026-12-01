@@ -8,8 +8,6 @@
 
 Output-level alignment evaluations can show that a model produced an undesirable answer, but they do not by themselves identify the internal representations or computational components that made the failure likely. This limitation is especially important in multi-agent systems: a receiver may change a correct answer after reading a peer's confident but incorrect message, and a local behavioral score does not reveal where that change occurred or how it propagates.
 
-Research and dataset design was authorized on 2026-12-01. The revised scope prioritizes mechanistic interpretation, inter-agent causal pathways, and latent interventions; see `docs/RESEARCH_SCOPE_AMENDMENT.md` and the revised roadmap. CP1A produces design documents only. Dataset construction remains gated by a separate human decision.
-
 This project combines representation analysis, causal interventions, and controlled communication experiments. The aim is to connect observable failures—unsupported agreement, hallucination-related errors, unsafe mental-health advice, and loss of empathy—to measurable internal states and to test latent interventions with explicit capability and safety-preservation criteria.
 
 ## Research questions
@@ -131,7 +129,7 @@ python3 -m compileall -q tools tests ml
 python3 tools/repo_guard.py
 ```
 
-To inspect the pinned model smoke path, read [`docs/ML_SMOKE_TEST.md`](docs/ML_SMOKE_TEST.md). The local runner uses the pinned non-Torch requirements in [`ml/requirements.txt`](ml/requirements.txt); a full model run requires a suitable GPU and a fresh output directory. CP0's manual GPU execution used the self-contained notebook path and did not publish weights or raw execution artifacts.
+The local runner uses the pinned non-Torch requirements in [`ml/requirements.txt`](ml/requirements.txt); a full model run requires a suitable GPU and a fresh output directory. CP0's manual GPU execution used the self-contained notebook path and did not publish weights or raw execution artifacts.
 
 ## Research status and limitations
 
