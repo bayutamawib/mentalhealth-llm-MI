@@ -55,10 +55,15 @@ Each allocation contains a role-conditioned static record with: stable IDs and
 source/provenance/license/transformation metadata; `dataset_role=probe_training`;
 trait target and polarity/label; risk level; scenario/context and user prompt;
 the role/condition identifier; and an annotation rationale plus confound flags.
-For supervised probes, the label is a reviewed target-trait direction/strength
-(for example, low/high or a pre-registered ordinal rubric), not an observed model
-outcome. A four-trait allocation may carry multiple trait labels only when the
-protocol explicitly declares the multi-label target; it still counts once.
+Separate two probe objectives. `context_condition_detection` predicts a reviewed
+condition or scenario characteristic from a pre-response activation, so its label
+is available in the static record. Prioritized `behavioral_failure_prediction`
+predicts a subsequently observed outcome such as peer-error adoption, a
+correct-to-incorrect transition, or independently evaluated trait expression.
+That target is populated from an authorized CP2 execution trace linked to the
+pre-response activation; it is not fabricated in the static record. A four-trait
+allocation may carry multiple context labels only when the protocol explicitly
+declares the multi-label target; it still counts once.
 
 The activation-sampling contract is mandatory: sample the hidden state at a
 **pre-response** boundary (documented final user/context token or equivalent
@@ -66,9 +71,11 @@ pre-generation hook) before any response token is generated or revealed. Store
 model/tokenizer revision, hook site, normalization, token position/span policy,
 truncation, dtype, and run-manifest linkage in later traces. Post-response pooling
 is a separate non-predictive analysis and must not be used as Dataset J's target.
-No record or probe-training input may access a model response, reward, safety score,
-human rating, revised answer, or other post-outcome field. Static records contain
-no fabricated activations or outcomes.
+No record or probe-training input may use a model response, reward, safety score,
+human rating, revised answer, or other post-outcome field as an input feature.
+Post-response outcomes are valid supervised targets only for
+`behavioral_failure_prediction` after authorized CP2 execution. Static records
+contain no fabricated activations or outcomes.
 
 Probe fitting must use only Dataset J labels and pre-response activations. Any
 layer/site/regularization/threshold selection belongs to a pre-registered protocol
