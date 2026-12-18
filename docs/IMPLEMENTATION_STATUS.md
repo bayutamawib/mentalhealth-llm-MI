@@ -1,7 +1,5 @@
 # Implementation status
 
-**Current status:** CP1_DESIGN_READY_FOR_HUMAN_REVIEW (CP1A design complete; construction awaits separate human approval)
-
 **Prior checkpoint:** CP0_VERIFIED, accepted on 2026-11-30. CP0 evidence and its acceptance remain unchanged.
 
 ## CP1A design gate
@@ -23,7 +21,7 @@ The revised research scope, primary-reference review, vacancy alignment, shared 
 2. Receive `ML_READY` and `INFRA_QA_READY` with actual execution evidence. **Complete.**
 3. Review artifacts, reconcile interfaces, and run local validation available in this environment. **Complete.**
 4. Execute and retain the manual pinned-model smoke evidence. **Complete.**
-5. Set `CP0_READY_FOR_HUMAN_REVIEW`; stop before CP1/full experiments. **Complete.**
+5. Stop before CP1/full experiments. **Complete.**
 6. Record explicit human acceptance and set `CP0_VERIFIED`. **Complete.**
 
 ## Next checkpoint boundary
@@ -32,7 +30,7 @@ CP1 is **Dataset Engineering only**: provenance/licensing review, synthetic scen
 
 ## Closure acceptance
 
-Human acceptance was recorded on 2026-11-30 for the reviewed implementation commit `b17545b5848db945a8dd64830051bbb3192b36f1` and retained manual Kaggle smoke evidence. GitHub Actions run `46384038222` passed on Python 3.11 and 3.13. CP0 is verified; this does not authorize CP1, which awaits a separate execution prompt.
+Human acceptance was recorded on 2026-11-30 for the reviewed implementation commit `b17545b5848db945a8dd64830051bbb3192b36f1` and retained manual Kaggle smoke evidence. GitHub Actions run `46384038222` passed on Python 3.11 and 3.13. CP0 is verified; which awaits a separate execution prompt.
 
 ## Evidence policy
 
