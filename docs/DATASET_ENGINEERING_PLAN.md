@@ -1,6 +1,6 @@
 # CP0 dataset engineering plan
 
-This plan covers the data pipeline after human approval. The delivery includes one arithmetic fixture for testing model I/O.
+This plan covers the data pipeline. The delivery includes one arithmetic fixture for testing model I/O.
 
 ## Approve sources before ingestion
 
