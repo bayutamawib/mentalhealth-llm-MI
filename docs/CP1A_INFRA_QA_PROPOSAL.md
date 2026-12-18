@@ -11,7 +11,7 @@ deployment. The authoritative 2026-12-01 owner scope is now available and requir
 schema/validation, split/leakage, contrastive/causal integrity, manifest and trace
 schemas, privacy/provenance, deterministic verification, remote SSH/resume/backup,
 runtime/cost logging, GPU acceptance, and scalability-gap analysis. All remain
-design-only pending human CP1 approval.
+design-only pending CP1.
 
 ## Evidence reviewed
 
