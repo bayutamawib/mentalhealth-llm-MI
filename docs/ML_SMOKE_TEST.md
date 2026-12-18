@@ -40,4 +40,4 @@ For a machine with sufficient system RAM, use `--device cpu` and a fresh output 
 
 - `python3 -m unittest discover -s tests -p 'test_qwen_smoke.py' -v` exercises generation settings, pinned architecture validation, artifact consistency, and CUDA memory reporting with mocks. It needs no ML packages or checkpoint downloads.
 - A local Python 3.12 environment with PyTorch 2.6.0 and the pinned ML dependencies passed `pip check`, notebook schema validation, and code-cell compilation. A locally constructed two-layer Qwen2 safetensors checkpoint with a synthetic tokenizer passed the CPU runner path, producing three finite FP32 tensors of shape `[1, 1, 32]`.
-- The full Kaggle GPU smoke remains pending and CP0 stays at `CP0_READY_FOR_HUMAN_REVIEW`.
+- The full Kaggle GPU smoke remains pending.
