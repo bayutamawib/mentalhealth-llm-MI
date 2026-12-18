@@ -1,6 +1,6 @@
 # CP1A primary methodological references
 
-Sources checked 2026-12-01. Methodological claims below come from the linked papers; the planned adaptations remain hypotheses until measured. These four references guide implementation choices but do not require complete reproduction of every experiment.
+Our methodological claims come from the linked papers, the planned adaptations remain hypotheses until measured. These four references guide implementation choices.
 
 ## Persona Vectors — Chen et al., arXiv:2507.21509v3 (2025)
 
