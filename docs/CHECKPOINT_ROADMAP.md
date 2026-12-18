@@ -25,3 +25,8 @@ The project advances only after explicit human approval at each gate. The 2026-1
 7. **Subsequent checkpoints:** safety-gate validation, RAG ablations, multi-agent integration, held-out/human evaluation, application development, and publication/release review.
 
 Each checkpoint requires a dated report, actual execution evidence, unresolved limitations, and an explicit human decision before the next checkpoint starts.
+
+
+## Current public status
+
+CP2, CP3A descriptive geometry, and CP4B execution have completed within their authorized scopes. CP4B archival numerical comparability remains **FAIL** and must accompany any reported result. CP4C-1P has CPU and pre-rental validation evidence only; its live attempt stopped before scoring and produced no scientific data. SF-012 remains unresolved, G7 remains failed, CP3C remains blocked, and held-out data remain sealed. Published artifacts are sanitized summaries only.

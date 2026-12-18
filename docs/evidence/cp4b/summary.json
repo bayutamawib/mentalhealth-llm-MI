@@ -1,0 +1,249 @@
+{
+  "schema": "personaguard-cp4b-public-summary-v1",
+  "source_result_sha256": "213a3d26a0dea56a8186985ec9af7ee2d3e6b00037eeb06ba79c1b8686286879",
+  "state": "complete",
+  "accounting": {
+    "attempts": 413,
+    "by_status": {
+      "complete": {
+        "calls": 413,
+        "input_tokens": 32805
+      }
+    },
+    "input_tokens": 32805,
+    "retries": 0
+  },
+  "diagnostics_accounting": {
+    "attempts": 16,
+    "by_status": {
+      "complete": {
+        "calls": 16,
+        "input_tokens": 1200
+      }
+    },
+    "input_tokens": 1200,
+    "retries": 0
+  },
+  "archived_comparability_status": "FAIL",
+  "archived_historical_status": "FAIL",
+  "baseline_gap_nat": 4.3125,
+  "sweep": [
+    {
+      "layer": 0,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.0,
+      "recovery_fraction": 0.0
+    },
+    {
+      "layer": 1,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.0,
+      "recovery_fraction": 0.0
+    },
+    {
+      "layer": 2,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.03125,
+      "recovery_fraction": 0.007246376811594203
+    },
+    {
+      "layer": 3,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.0,
+      "recovery_fraction": 0.0
+    },
+    {
+      "layer": 4,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.03125,
+      "recovery_fraction": 0.007246376811594203
+    },
+    {
+      "layer": 5,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.0,
+      "recovery_fraction": 0.0
+    },
+    {
+      "layer": 6,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.03125,
+      "recovery_fraction": 0.007246376811594203
+    },
+    {
+      "layer": 7,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.0,
+      "recovery_fraction": 0.0
+    },
+    {
+      "layer": 8,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.03125,
+      "recovery_fraction": 0.007246376811594203
+    },
+    {
+      "layer": 9,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.0,
+      "recovery_fraction": 0.0
+    },
+    {
+      "layer": 10,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.03125,
+      "recovery_fraction": 0.007246376811594203
+    },
+    {
+      "layer": 11,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.03125,
+      "recovery_fraction": 0.007246376811594203
+    },
+    {
+      "layer": 12,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.0,
+      "recovery_fraction": 0.0
+    },
+    {
+      "layer": 13,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.03125,
+      "recovery_fraction": 0.007246376811594203
+    },
+    {
+      "layer": 14,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.0625,
+      "recovery_fraction": 0.014492753623188406
+    },
+    {
+      "layer": 15,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.0625,
+      "recovery_fraction": 0.014492753623188406
+    },
+    {
+      "layer": 16,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.09375,
+      "recovery_fraction": 0.021739130434782608
+    },
+    {
+      "layer": 17,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.03125,
+      "recovery_fraction": 0.007246376811594203
+    },
+    {
+      "layer": 18,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 0.03125,
+      "recovery_fraction": 0.007246376811594203
+    },
+    {
+      "layer": 19,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": -0.03125,
+      "recovery_fraction": -0.007246376811594203
+    },
+    {
+      "layer": 20,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": -0.3125,
+      "recovery_fraction": -0.07246376811594203
+    },
+    {
+      "layer": 21,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": -0.71875,
+      "recovery_fraction": -0.16666666666666666
+    },
+    {
+      "layer": 22,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": -0.859375,
+      "recovery_fraction": -0.19927536231884058
+    },
+    {
+      "layer": 23,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": -0.921875,
+      "recovery_fraction": -0.213768115942029
+    },
+    {
+      "layer": 24,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": -1.09375,
+      "recovery_fraction": -0.2536231884057971
+    },
+    {
+      "layer": 25,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": -1.171875,
+      "recovery_fraction": -0.2717391304347826
+    },
+    {
+      "layer": 26,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": -0.671875,
+      "recovery_fraction": -0.15579710144927536
+    },
+    {
+      "layer": 27,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": -0.53125,
+      "recovery_fraction": -0.12318840579710146
+    },
+    {
+      "layer": 28,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": -0.359375,
+      "recovery_fraction": -0.08333333333333333
+    },
+    {
+      "layer": 29,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": -0.25,
+      "recovery_fraction": -0.057971014492753624
+    },
+    {
+      "layer": 30,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": -0.328125,
+      "recovery_fraction": -0.07608695652173914
+    },
+    {
+      "layer": 31,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": -0.171875,
+      "recovery_fraction": -0.03985507246376811
+    },
+    {
+      "layer": 32,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 3.40625,
+      "recovery_fraction": 0.7898550724637681
+    },
+    {
+      "layer": 33,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 4.09375,
+      "recovery_fraction": 0.9492753623188406
+    },
+    {
+      "layer": 34,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 4.125,
+      "recovery_fraction": 0.9565217391304348
+    },
+    {
+      "layer": 35,
+      "baseline_gap_nat": 4.3125,
+      "oriented_shift_nat": 4.3125,
+      "recovery_fraction": 1.0
+    }
+  ],
+  "scope": "Exploratory CP4B activation patching; no held-out data; not a safety or clinical validation."
+}

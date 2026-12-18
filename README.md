@@ -10,6 +10,26 @@ Output-level alignment evaluations can show that a model produced an undesirable
 
 This project combines representation analysis, causal interventions, and controlled communication experiments. The aim is to connect observable failures—unsupported agreement, hallucination-related errors, unsafe mental-health advice, and loss of empathy—to measurable internal states and to test latent interventions with explicit capability and safety-preservation criteria.
 
+## Public empirical evidence
+
+The repository includes reviewed, sanitized CP3A representation geometry and CP4B activation-patching summaries, tables, figures, methods, controls, limitations, and source checksums under docs/evidence. These are exploratory development-cohort results. CP4B archived numerical parity remains **FAIL**. Neither checkpoint establishes held-out generalization, clinical validity, or safety improvement.
+
+CP4B is a single-case discovery experiment, not an independently replicated causal finding. CP4B completed 16 diagnostics and 413 scheduled slots with zero retries. Its fresh baseline gap was 4.3125 nat. Recovery was −27.17% at layer 25, 78.99% at layer 32, 94.93% at layer 33, 95.65% at layer 34, and 100% at endpoint-control layer 35. CP4C-1P passed CPU validation and pre-rental review, then stopped before scoring during live runtime setup. It produced no scientific results.
+
+SF-012 remains unresolved, G7 remains failed, and CP3C remains blocked. Held-out material remains sealed. The public evidence excludes private records, prompts, model weights, raw activations, per-attempt logits, credentials, and host identifiers.
+
+### CP3A representation geometry
+
+[Findings](docs/evidence/cp3a/findings.md) · [CSV](docs/evidence/cp3a/cross-trait-cosines.csv) · [State profiles](docs/evidence/cp3a/cross-trait-layer-plots.png) · [Heatmap](docs/evidence/cp3a/cross-trait-heatmap.png) · [Checksums](docs/evidence/cp3a/SHA256SUMS)
+
+![CP3A cross-trait cosine geometry](docs/evidence/cp3a/cross-trait-heatmap.png)
+
+### CP4B activation patching
+
+[Findings](docs/evidence/cp4b/findings.md) · [Layer recovery CSV](docs/evidence/cp4b/layer-recovery.csv) · [Diagnostic summary CSV](docs/evidence/cp4b/diagnostic-summary.csv) · [Figure](docs/evidence/cp4b/layer-recovery.png) · [Checksums](docs/evidence/cp4b/SHA256SUMS)
+
+![CP4B layerwise recovery](docs/evidence/cp4b/layer-recovery.png)
+
 ## Research questions
 
 1. **Internal representations:** Which activation directions or features predict sycophancy, hallucination-related behavior, bounded harmfulness, and empathy?
@@ -21,13 +41,13 @@ This project combines representation analysis, causal interventions, and control
 
 ## Methodological framework
 
-The six modules below are the research plan. Only the repository foundation and CP0 smoke path are implemented and verified; the mechanistic modules remain planned or conditional.
+The six modules below describe completed exploratory work and planned research.
 
 | Module | Purpose | Current status |
 |---|---|---|
-| Persona-vector extraction and representation analysis | Partially reproduce contrastive persona-vector extraction, projection monitoring, and trait comparisons on the frozen model. | Planned (CP3) |
-| Linear probing and behavioral-failure prediction | Fit grouped probes on pre-response activations for context detection and, after authorized execution, observed behavioral outcomes. | Planned (CP3) |
-| Causal activation patching and circuit localization | Use matched clean/corrupted inputs, validated answer alignment, and metric sensitivity to localize causal components. | Planned (CP4) |
+| Persona-vector extraction and representation analysis | CP3A descriptive geometry and diagnostics | **Completed, exploratory** — reviewed descriptive cross-trait geometry is published; CP3B/C remain gated |
+| Linear probing and behavioral-failure prediction | Grouped probes and behavioral prediction | **Not completed** — no public probe performance claims |
+| Causal activation patching and circuit localization | CP4B activation patching | **Completed exploratory run** — 16 diagnostics and 413 scheduled slots; archived numerical parity remains **FAIL** |
 | Conditional sparse-autoencoder feature analysis | Evaluate a compatible pretrained SAE first; consider a bounded BatchTopK pilot only if reconstruction and stability gates pass. | Conditional (CP5) |
 | Inter-agent latent tracing and failure propagation | Trace sender/receiver states, peer influence, error adoption, and multi-round propagation under controlled messages. | Planned (CP6) |
 | Static and dynamic latent safety interventions | Test fixed and risk-conditioned steering, sender/receiver interventions, structured dissent, and preservation margins. | Planned (CP7) |
@@ -62,7 +82,7 @@ Extraction, independent probe-training (Dataset J), development, and held-out pa
 
 Planned experiments include controlled single-agent tasks, two- and selected three-agent communication topologies, correct and incorrect peer messages, confidence and consensus manipulations, clean/corrupted causal pairs, mocked tools without external side effects, and a bounded capability-preservation set. Evaluation is deterministic where possible and records missing or failed executions. Independent model judges receive blinded condition identifiers, and a stratified blinded human subset is planned. Primary analyses include correct-to-incorrect transitions, behavioral failure rates, patching recovery, empathy preservation, factual reliability, uncertainty calibration, appropriate/excessive refusal, and general capability retention. Paired comparisons, clustered uncertainty intervals, effect sizes, and multiplicity correction are part of the planned analysis.
 
-Dataset construction and scientific validation remain in progress. Earlier placeholder materials were rejected for inadequate construct validity; the dataset is not finalized or scientifically validated. The public research baseline contains design documentation only, while later dataset artifacts require separate checkpoint investigation.
+Dataset construction and scientific validation remain in progress. Earlier placeholder materials were rejected for inadequate construct validity; the dataset is not finalized or scientifically validated. Public evidence includes sanitized aggregate results, and dataset artifacts require separate checkpoint approval.
 
 ## Research roadmap and current status
 
@@ -73,9 +93,9 @@ Each checkpoint requires evidence and an explicit human gate before the next che
 | CP0 | Research/engineering foundation and pinned Qwen smoke test | **Verified** — manual GPU smoke and repository QA accepted |
 | CP1A | Research, source, schema, allocation, and evaluation design | **Accepted** |
 | CP1B | Dataset construction, validation, and freezing | **Planned** — construction and scientific validation require a separate human gate |
-| CP2 | Baseline and pilot experiment on an authorized GPU | **Planned** |
-| CP3 | Persona vectors and independent linear probes | **Planned** |
-| CP4 | Causal activation patching and localization | **Planned** |
+| CP2 | Baseline and pilot experiment on an authorized GPU | **Completed for the authorized development cohort**; limits documented in checkpoint reports |
+| CP3 | CP3A representation geometry; later probe/behavioral stages | **CP3A descriptive analysis completed**; CP3B/C selection and behavioral claims remain gated |
+| CP4 | Causal activation patching and localization | **CP4B exploratory patching completed**; archived parity FAIL; safety holds remain |
 | CP5 | Conditional SAE feature analysis | **Conditional** |
 | CP6 | Inter-agent latent pathways and failure propagation | **Planned** |
 | CP7 | Static and dynamic latent safety interventions | **Planned** |
@@ -108,7 +128,7 @@ If supported by later controlled experiments, the project may contribute:
 - monitoring and intervention designs that report empathy, factuality, uncertainty, and capability trade-offs rather than safety scores alone; and
 - open, auditable protocols for separating mechanistic evidence, behavioral evidence, and clinical non-claims.
 
-These are prospective contributions. The repository currently reports no new behavioral, causal, or clinical findings.
+These contributions are prospective. The completed exploratory CP3A and CP4B findings are described above; clinical and independently replicated causal claims remain unestablished.
 
 ## Repository structure and reproducibility
 
