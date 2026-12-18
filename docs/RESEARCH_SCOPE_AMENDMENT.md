@@ -1,6 +1,6 @@
 # CP1A research scope amendment
 
-**Date:** 2026-12-01. **Status:** design in progress. CP0 remains verified.
+**Date:** 2026-12-01. **Status:** design in progress.
 
 ## Objective and priority
 
@@ -18,7 +18,3 @@ Study safety-relevant internal representations, causal components, information t
 ## Fidelity boundaries
 
 Persona Vectors also studies fine-tuning effects, preventative steering during training, and training-data screening; only selected frozen-model extraction, monitoring, and inference-time steering will be partially replicated. The SAE paper develops BatchTopK in the context of meta-SAEs and shows sparse features are not necessarily canonical; a limited BatchTopK pilot is conditional. The patching paper demonstrates sensitivity to metrics and corruption procedures; later layer-level localization cannot alone establish a full circuit. The multi-agent sycophancy paper examines peer pressure, patching, and dissent; proposed mental-health and cascade extensions are new study designs, not findings from that paper.
-
-## Gate
-
-CP1A ends with a consolidated design report and a human source/allocation decision. CP1B starts only after explicit approval. No full dataset, model inference, activation extraction, probe/SAE training, activation patching, steering, GPU rental, or remote push occurs during CP1A.
